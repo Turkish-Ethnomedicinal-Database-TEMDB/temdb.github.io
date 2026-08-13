@@ -402,6 +402,22 @@
     return [...new Set(rows.map(r => r[key]).filter(Boolean))].sort();
   }
 
+  // Rebuild the genus dropdown so it only lists genera belonging to the
+  // currently selected family (or all genera if no family is selected).
+  function updateGenusOptions() {
+    const family = el('f-family').value;
+    const currentGenus = el('f-genus').value;
+    const rows = family ? state.rows.filter(r => r.family === family) : state.rows;
+    const genera = uniqueSorted(rows, 'genus');
+
+    el('f-genus').innerHTML = '<option value="">All genera</option>';
+    populateSelect(el('f-genus'), genera);
+
+    // Keep the previous genus selected if it's still valid for this family;
+    // otherwise reset it.
+    el('f-genus').value = genera.includes(currentGenus) ? currentGenus : '';
+  }
+
   // Some records belong to more than one ICD-11 chapter; these are stored as a
   // single comma-joined string (e.g. "05 - Endocrine..., 13 - Diseases of the
   // digestive system"). Split on a comma only when followed by a chapter code
@@ -549,18 +565,24 @@
   const FILTER_IDS = ['f-family', 'f-genus', 'f-region', 'f-usetype', 'f-icd', 'f-year'];
 
   el('search').addEventListener('input', debounce(applyFilters, 150));
-  FILTER_IDS.forEach(id => {
+  el('f-family').addEventListener('change', () => {
+    updateGenusOptions();
+    applyFilters();
+  });
+  FILTER_IDS.filter(id => id !== 'f-family').forEach(id => {
     el(id).addEventListener('change', applyFilters);
   });
   el('clearFilters').addEventListener('click', () => {
     el('search').value = '';
     FILTER_IDS.forEach(id => el(id).value = '');
+    updateGenusOptions();
     applyFilters();
   });
   el('logoHome').addEventListener('click', () => {
     closeDetail();
     el('search').value = '';
     FILTER_IDS.forEach(id => el(id).value = '');
+    updateGenusOptions();
     applyFilters();
     window.scrollTo({top: 0, behavior: 'smooth'});
   });
@@ -581,7 +603,7 @@
       db.close();
 
       populateSelect(el('f-family'), uniqueSorted(state.rows, 'family'));
-      populateSelect(el('f-genus'), uniqueSorted(state.rows, 'genus'));
+      updateGenusOptions();
       populateSelect(el('f-region'), uniqueSorted(state.rows, 'region'));
       populateSelect(el('f-usetype'), uniqueSorted(state.rows, 'use_type'));
       populateSelect(el('f-icd'), uniqueIcdChapters(state.rows));
