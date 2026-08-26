@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TEMDB — Turkish Ethnomedicinal Database</title>
-<meta name="description" content="Search 4,091 medicinal plant use-reports from 37 ethnobotanical studies conducted in Türkiye (2018–2020).">
+<meta name="description" content="Search 4,385 medicinal plant use-reports from 37 ethnobotanical studies conducted in Türkiye (2018–2020).">
 <link rel="icon" type="image/svg+xml" href="Database_Logo.svg">
 <style>
   :root {
@@ -311,9 +311,9 @@
         <h1>TEMDB — Turkish Ethnomedicinal Database</h1>
         <p class="subtitle">Standardized medicinal plant use-reports from ethnobotanical field studies in Türkiye</p>
         <div class="stats">
-          <div><b>4,091</b> use-reports</div>
-          <div><b>841</b> plant taxa</div>
-          <div><b>108</b> families</div>
+          <div><b>4,385</b> use-reports</div>
+          <div><b>826</b> plant taxa</div>
+          <div><b>98</b> families</div>
           <div><b>37</b> source studies</div>
           <div><b>2018–2020</b> coverage</div>
         </div>
@@ -527,7 +527,7 @@
 
   function openDetail(r) {
     const modal = el('modal');
-    const doiUrl = r.doi ? (/^https?:\/\//i.test(r.doi) ? r.doi : 'https://doi.org/' + r.doi) : '';
+    const doiUrl = r.doi_or_url ? (/^https?:\/\//i.test(r.doi_or_url) ? r.doi_or_url : 'https://doi.org/' + r.doi_or_url) : '';
     const citation = r.reference ? r.reference + (doiUrl ? ' ' + doiUrl : '') : 'Not available';
     modal.innerHTML = `
       <button class="modal-close" id="modalClose">&times;</button>
@@ -546,11 +546,11 @@
         <dt>Administration</dt><dd>${fmt(r.administration_form)}</dd>
         <dt>Application</dt><dd>${fmt(r.application_method)}</dd>
         <dt>Ailment (reported)</dt><dd>${fmt(r.disease_reported)}</dd>
+        <dt>Ailment (standardized)</dt><dd>${fmt(r.disease_standardized)}</dd>
         <dt>ICD-11</dt><dd>${fmt(r.icd11_level1)} ${r.icd11_level2 ? '› ' + r.icd11_level2 : ''} ${r.icd11_level3 ? '› ' + r.icd11_level3 : ''}</dd>
         <dt>Location</dt><dd>${[r.village, r.district, r.province, r.region].filter(Boolean).join(', ') || '—'}</dd>
         <dt>Study year</dt><dd>${fmt(r.study_year)}</dd>
         <dt>Record ID</dt><dd>${fmt(r.record_id)}</dd>
-        ${r.nonplant_flag ? `<dt>Note</dt><dd>${fmt(r.nonplant_flag)}</dd>` : ''}
       </dl>
       <div class="citation">${citation}</div>
     `;
