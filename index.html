@@ -331,7 +331,7 @@
               <label for="sort">Sort results</label>
               <select id="sort" class="control">
                 <option value="species">Accepted species</option>
-                <option value="reported">Traditional indication</option>
+                <option value="reported">Reported use</option>
                 <option value="disease">Standardized indication</option>
               </select>
             </div>
@@ -342,17 +342,18 @@
           </div>
 
           <div class="filter-grid">
-            <div class="field"><label for="use_type">Use domain</label><select id="use_type" class="control filter-select"><option value="">All</option></select></div>
+            <div class="field"><label for="use_type">Use category</label><select id="use_type" class="control filter-select"><option value="">All</option></select></div>
             <div class="field"><label for="family">Family</label><select id="family" class="control filter-select"><option value="">All</option></select></div>
             <div class="field"><label for="genus">Genus</label><select id="genus" class="control filter-select"><option value="">All</option></select></div>
             <div class="field"><label for="accepted_species">Accepted species</label><select id="accepted_species" class="control filter-select"><option value="">All</option></select></div>
             <div class="field"><label for="disease_standardized">Standardized indication</label><select id="disease_standardized" class="control filter-select"><option value="">All</option></select></div>
             <div class="field"><label for="icd11_level1">ICD-11 class</label><select id="icd11_level1" class="control filter-select"><option value="">All</option></select></div>
+            <div class="field"><label for="application_method">Application method</label><select id="application_method" class="control filter-select"><option value="">All</option></select></div>
           </div>
           <p class="search-note">Geographic and bibliographic fields are intentionally excluded from search and filters. Full provenance remains available in each record detail card.</p>
         </div>
 
-        <div class="panel results-panel" style="margin-top:16px">
+        <div id="results-panel" class="panel results-panel hidden" style="margin-top:16px">
           <div class="results-toolbar">
             <div id="result-count-wrap" class="result-count hidden"><span id="result-count">0</span> matching records</div>
             <div class="toolbar-right">
@@ -369,11 +370,11 @@
             <table aria-label="TEMDB records">
               <thead>
                 <tr>
-                  <th>Use domain</th>
+                  <th>Use category</th>
                   <th>Accepted species</th>
-                  <th>Traditional indication</th>
+                  <th>Reported use</th>
                   <th>Standardized indication</th>
-                  <th>ICD-11</th>
+                  <th>ICD-11 class</th>
                 </tr>
               </thead>
               <tbody id="results-body"></tbody>
@@ -404,7 +405,7 @@
         <div class="content-grid">
           <article class="panel content-card">
             <h3>From dispersed literature to reusable data</h3>
-            <p>TEMDB consolidates medicinal plant and ethnoveterinary use-reports dispersed across peer-reviewed ethnobotanical studies conducted in Türkiye. Records are manually curated and harmonized so that plant identity, traditional indications, preparation practices, and biomedical classification can be compared across independent studies.</p>
+            <p>TEMDB consolidates medicinal plant and ethnoveterinary use-reports dispersed across peer-reviewed ethnobotanical studies conducted in Türkiye. Records are manually curated and harmonized so that plant identity, reported uses, preparation practices, and biomedical classification can be compared across independent studies.</p>
             <p>The database preserves the terminology reported in each source while adding standardized fields for analysis. TEMDB v1.0 covers publications from 2018–2020 and is designed as a living database that can be expanded through subsequent releases.</p>
             <div class="scope-note"><strong>Scope note.</strong> TEMDB v1.0 represents the eligible peer-reviewed literature published between 2018 and 2020. It should not be interpreted as a comprehensive historical inventory of all medicinal plant knowledge in Türkiye.</div>
           </article>
@@ -414,14 +415,14 @@
             <div class="mapping-card">
               <div class="mapping-label">Terminology pathway</div>
               <div class="mapping-flow">
-                <span class="mapping-term">Traditional indication</span>
+                <span class="mapping-term">Reported use</span>
                 <span class="mapping-arrow">→</span>
                 <span class="mapping-term">Standardized indication</span>
                 <span class="mapping-arrow">→</span>
                 <span class="mapping-term">ICD-11 classification</span>
               </div>
             </div>
-            <p><strong style="color:var(--brand-dark)">Traditional indication</strong> is the ailment, symptom, therapeutic purpose, or use expression reported in the source. <strong style="color:var(--brand-dark)">Standardized indication</strong> is TEMDB’s harmonized analytical label. ICD-11 fields provide the corresponding biomedical hierarchy where an appropriate mapping is available.</p>
+            <p><strong style="color:var(--brand-dark)">Reported use</strong> is the ailment, symptom, therapeutic purpose, or use expression reported in the source. <strong style="color:var(--brand-dark)">Standardized indication</strong> is TEMDB’s harmonized analytical label. ICD-11 fields provide the corresponding biomedical hierarchy where an appropriate mapping is available.</p>
           </aside>
         </div>
       </div>
@@ -444,7 +445,7 @@
           <article class="panel standard-card">
             <div class="standard-kicker">Medical terminology</div>
             <h3>ICD-11</h3>
-            <p>Traditional indications are preserved as reported and additionally mapped to standardized indication groups and the International Classification of Diseases, 11th Revision (ICD-11), where applicable.</p>
+            <p>Reported uses are preserved as reported and additionally mapped to standardized indication groups and the International Classification of Diseases, 11th Revision (ICD-11), where applicable.</p>
           </article>
           <article class="panel standard-card">
             <div class="standard-kicker">Ethnobotanical descriptors</div>
@@ -498,7 +499,7 @@
   <footer>
     <div class="shell footer-inner">
       <div>© TEMDB · Turkish Ethnomedicinal Database · CC BY 4.0</div>
-      <div>Traditional-use records are provided for scholarly research and do not establish clinical efficacy, safety, or treatment recommendations.</div>
+      <div>Use detailss are provided for scholarly research and do not establish clinical efficacy, safety, or treatment recommendations.</div>
     </div>
   </footer>
 
@@ -522,24 +523,36 @@
 
     const filterColumns = [
       "use_type","family","genus","accepted_species",
-      "disease_standardized","icd11_level1"
+      "disease_standardized","icd11_level1","application_method"
     ];
 
+    // These columns can contain more than one controlled term in a single record.
+    // Filter menus expose each comma-separated term independently rather than
+    // treating combinations such as "Internal, External" as a new category.
+    const multiValueFilterColumns = new Set(["application_method"]);
+
+    function splitMultiValue(value){
+      return String(value ?? "")
+        .split(",")
+        .map(v => v.trim())
+        .filter(Boolean);
+    }
+
     const labels = {
-      record_id:"Record ID", use_type:"Use domain", study_year:"Source year",
+      record_id:"Record ID", use_type:"Use category", study_year:"Source year",
       family:"Family", genus:"Genus", accepted_species:"Accepted species",
       accepted_taxon:"Accepted taxon (with authorship)", reported_plant_name:"Plant name in source",
       local_name:"Vernacular / local name", used_part:"Plant part used", preparation_method:"Preparation technique",
       administration_form:"Form of use", application_method:"Route / application",
       icd11_level1:"ICD-11 — Level 1", icd11_level2:"ICD-11 — Level 2", icd11_level3:"ICD-11 — Level 3",
-      disease_standardized:"Standardized indication", disease_reported:"Traditional indication (reported)",
+      disease_standardized:"Standardized indication", disease_reported:"Reported use",
       region:"Geographic region", province:"Province", district:"District", village:"Village",
       reference:"Source publication", doi_or_url:"Persistent link / DOI"
     };
 
     const detailGroups = [
       ["Taxonomic identity", ["family","genus","accepted_species","accepted_taxon","reported_plant_name","local_name"]],
-      ["Traditional-use record", ["use_type","disease_reported","disease_standardized","used_part","preparation_method","administration_form","application_method"]],
+      ["Use details", ["use_type","disease_reported","disease_standardized","used_part","preparation_method","administration_form","application_method"]],
       ["Biomedical classification", ["icd11_level1","icd11_level2","icd11_level3"]],
       ["Geographic context", ["region","province","district","village"]]
     ];
@@ -606,10 +619,16 @@
           WHERE ${col} IS NOT NULL AND TRIM(CAST(${col} AS TEXT)) <> ''
           ORDER BY CAST(${col} AS TEXT) COLLATE NOCASE
         `));
-        for(const row of result){
+
+        const values = multiValueFilterColumns.has(col)
+          ? [...new Set(result.flatMap(row => splitMultiValue(row.value)))]
+              .sort((a,b) => a.localeCompare(b, "en", {sensitivity:"base"}))
+          : result.map(row => row.value);
+
+        for(const value of values){
           const opt = document.createElement("option");
-          opt.value = row.value;
-          opt.textContent = row.value;
+          opt.value = value;
+          opt.textContent = value;
           select.appendChild(opt);
         }
       }
@@ -656,7 +675,7 @@
         const searchable = [
           "family","genus","accepted_species","accepted_taxon","reported_plant_name",
           "local_name","used_part","preparation_method","administration_form","application_method",
-          "disease_standardized","disease_reported","icd11_level1","icd11_level2","icd11_level3"
+          "disease_standardized","disease_reported","icd11_level1"
         ];
         clauses.push("(" + searchable.map(c => `LOWER(COALESCE(CAST(${c} AS TEXT),'')) LIKE ?`).join(" OR ") + ")");
         searchable.forEach(()=>params.push(`%${q}%`));
@@ -665,8 +684,14 @@
       for(const col of filterColumns){
         const val = $(col).value;
         if(val !== ""){
-          clauses.push(`${col} = ?`);
-          params.push(val);
+          if(multiValueFilterColumns.has(col)){
+            // Match one complete label within a comma-separated multi-label cell.
+            clauses.push(`INSTR(',' || REPLACE(REPLACE(COALESCE(CAST(${col} AS TEXT),''), ', ', ','), ' ,', ',') || ',', ',' || ? || ',') > 0`);
+            params.push(val);
+          }else{
+            clauses.push(`${col} = ?`);
+            params.push(val);
+          }
         }
       }
 
@@ -705,6 +730,23 @@
     }
 
     function runSearch(){
+      const activeSearch = hasActiveSearch();
+
+      // Do not expose or list records before the user initiates a search/filter.
+      if(!activeSearch){
+        totalRows = 0;
+        currentPage = 1;
+        $("results-panel").classList.add("hidden");
+        $("results-body").innerHTML = "";
+        $("empty").classList.add("hidden");
+        $("result-count-wrap").classList.add("hidden");
+        $("page-info").textContent = "";
+        $("prev").disabled = true;
+        $("next").disabled = true;
+        return;
+      }
+
+      $("results-panel").classList.remove("hidden");
       const {sql:whereSql, params} = buildWhere();
       totalRows = Number(scalarPrepared(`SELECT COUNT(*) FROM temdb${whereSql}`, params));
       const pageSize = Number($("page-size").value);
@@ -714,7 +756,7 @@
 
       const data = queryPrepared(`
         SELECT record_id,use_type,accepted_species,disease_reported,disease_standardized,
-               icd11_level1,icd11_level2,icd11_level3
+               icd11_level1
         FROM temdb
         ${whereSql}
         ${getOrder()}
@@ -722,12 +764,9 @@
       `, [...params, pageSize, offset]);
 
       renderTable(data);
-      const activeSearch = hasActiveSearch();
       $("result-count").textContent = formatNumber(totalRows);
-      $("result-count-wrap").classList.toggle("hidden", !activeSearch);
-      $("page-info").textContent = activeSearch
-        ? `Page ${currentPage} of ${pages} · ${formatNumber(totalRows)} matching records`
-        : `Page ${currentPage} of ${pages}`;
+      $("result-count-wrap").classList.remove("hidden");
+      $("page-info").textContent = `Page ${currentPage} of ${pages} · ${formatNumber(totalRows)} matching records`;
       $("prev").disabled = currentPage <= 1;
       $("next").disabled = currentPage >= pages;
     }
@@ -742,15 +781,13 @@
       }
       empty.classList.add("hidden");
       body.innerHTML = data.map(r=>{
-        const icd = r.icd11_level3 || r.icd11_level2 || r.icd11_level1 || "";
-        const icdPath = [r.icd11_level1,r.icd11_level2,r.icd11_level3].filter(Boolean).join(" › ");
         return `
         <tr>
           <td><span class="tag ${r.use_type === "Veterinary" ? "vet":""}">${escapeHtml(r.use_type || "")}</span></td>
           <td class="species"><button class="species-link" data-record="${escapeHtml(r.record_id)}" type="button" aria-label="Open details for ${escapeHtml(r.accepted_species || "record")}"><em>${escapeHtml(r.accepted_species || "—")}</em></button></td>
           <td>${fmt(r.disease_reported)}</td>
           <td>${fmt(r.disease_standardized)}</td>
-          <td title="${escapeHtml(icdPath)}">${fmt(icd)}</td>
+          <td>${fmt(r.icd11_level1)}</td>
         </tr>`;
       }).join("");
 
@@ -766,7 +803,7 @@
       $("modal-title").innerHTML = `<em>${escapeHtml(r.accepted_species || "Record")}</em>`;
       $("modal-subtitle").textContent = `${r.record_id} · ${r.use_type || ""}`;
 
-      let html = `<div class="mapping-card"><div class="mapping-label">Indication mapping</div><div class="mapping-flow"><span class="mapping-term">${fmt(r.disease_reported)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.disease_standardized)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.icd11_level3 || r.icd11_level2 || r.icd11_level1)}</span></div></div>`;
+      let html = `<div class="mapping-card"><div class="mapping-label">Indication mapping</div><div class="mapping-flow"><span class="mapping-term">${fmt(r.disease_reported)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.disease_standardized)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.icd11_level1)}</span></div></div>`;
       for(const [title, cols] of detailGroups){
         html += `<section class="detail-section"><h3>${escapeHtml(title)}</h3><div class="detail-grid">`;
         for(const col of cols){
