@@ -204,27 +204,45 @@
       margin:20px auto; padding:14px 16px; background:#fff0f0; color:#7d2929; border:1px solid #efc5c5; border-radius:12px;
       max-width:var(--max)
     }
+
     dialog{
-      width:min(900px,calc(100% - 28px)); max-height:88vh; border:0;border-radius:20px;padding:0;
-      box-shadow:0 30px 90px rgba(0,0,0,.24); color:var(--ink)
+      width:min(860px,calc(100% - 24px)); max-height:90vh; border:1px solid var(--line); border-radius:24px; padding:0;
+      box-shadow:0 30px 90px rgba(8,40,35,.22); color:var(--ink); background:#fff
     }
-    dialog::backdrop{background:rgba(10,28,25,.52);backdrop-filter:blur(3px)}
+    dialog::backdrop{background:rgba(10,28,25,.44);backdrop-filter:blur(5px)}
     .modal-head{
-      display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:22px 24px;border-bottom:1px solid var(--line);background:#f7faf9
+      display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:22px 24px 18px;border-bottom:1px solid #edf2f0;background:#fff
     }
-    .modal-head h2{margin:0;font-size:1.25rem}
-    .modal-head p{margin:4px 0 0;color:var(--muted);font-size:.8rem}
-    .close-btn{border:1px solid var(--line);background:white;border-radius:10px;width:38px;height:38px;font-size:1.2rem}
-    .modal-body{padding:22px 24px;overflow:auto;max-height:calc(88vh - 90px)}
-    .detail-section{margin-bottom:22px}
-    .detail-section h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.075em;color:var(--brand);margin:0 0 10px}
-    .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-    .detail{background:white;padding:11px 13px;min-width:0}
-    .detail-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.045em;font-weight:750}
-    .detail-value{font-size:.86rem;margin-top:4px;word-break:break-word}
-    .ref-box{background:#f4f8f6;border:1px solid var(--line);border-radius:12px;padding:14px}
-    .ref-box p{font-size:.83rem;margin:0;color:#41544f}
-    .ref-box a{display:inline-block;margin-top:8px;font-weight:720;font-size:.8rem}
+    .modal-title-wrap{min-width:0}
+    .modal-head h2{margin:0;font-size:1.45rem;line-height:1.14;letter-spacing:-.03em}
+    .modal-head p{margin:7px 0 0;color:var(--muted);font-size:.9rem;line-height:1.4}
+    .close-btn{border:1px solid var(--line);background:#fff;border-radius:12px;width:40px;height:40px;font-size:1.2rem;color:#6a7673}
+    .close-btn:hover{background:var(--surface-2);color:var(--brand-dark)}
+    .modal-body{padding:18px 24px 24px;overflow:auto;max-height:calc(90vh - 92px);background:#fbfcfb}
+    .record-summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+    .summary-chip{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:white;border:1px solid var(--line);font-size:.78rem;font-weight:700;color:var(--brand-dark)}
+    .summary-chip.vet{background:#fff5e5;color:#7a5515;border-color:#f0d5a0}
+    .mapping-card{padding:13px 15px;border:1px solid var(--line);background:white;border-radius:15px;margin-bottom:16px}
+    .mapping-label{font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--brand);font-weight:820;margin-bottom:8px}
+    .mapping-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.82rem}
+    .mapping-term{padding:6px 9px;border-radius:10px;background:#f7faf9;border:1px solid #e5eeea}
+    .mapping-arrow{color:#8ba099;font-weight:800}
+    .detail-sections-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .section-card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+    .detail-section{margin:0}
+    .detail-section h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.075em;color:var(--brand);margin:0 0 10px}
+    .detail-list{display:block}
+    .kv-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid #edf2f0}
+    .kv-row:first-child{border-top:0;padding-top:0}
+    .kv-row:last-child{padding-bottom:0}
+    .kv-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.045em;font-weight:760}
+    .kv-value{font-size:.91rem;line-height:1.45;word-break:break-word}
+    .source-card{margin-top:16px;background:white;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+    .source-card h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.075em;color:var(--brand);margin:0 0 10px}
+    .ref-box{background:#f8fbfa;border:1px solid #e6efeb;border-radius:14px;padding:14px}
+    .ref-box p{font-size:.84rem;margin:0;color:#41544f;line-height:1.55}
+    .ref-meta{margin-top:8px;font-size:.78rem;color:var(--muted)}
+    .ref-box a{display:inline-block;margin-top:10px;font-weight:720;font-size:.82rem}
     @media (max-width:1050px){
       .hero-grid,.about-grid,.content-grid{grid-template-columns:1fr}
       .stats{grid-template-columns:repeat(2,1fr)}
@@ -242,7 +260,7 @@
       .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .results-toolbar{align-items:flex-start;flex-direction:column}
       .pagination{align-items:flex-start;flex-direction:column}
-      .detail-grid{grid-template-columns:1fr}
+      .detail-sections-grid{grid-template-columns:1fr}.kv-row{grid-template-columns:1fr;gap:4px}
     }
     @media (max-width:430px){
       .stats{grid-template-columns:1fr 1fr}
@@ -505,7 +523,7 @@
 
   <dialog id="record-dialog">
     <div class="modal-head">
-      <div>
+      <div class="modal-title-wrap">
         <h2 id="modal-title">Record details</h2>
         <p id="modal-subtitle"></p>
       </div>
@@ -568,6 +586,21 @@
     }
 
     function formatNumber(n){ return Number(n || 0).toLocaleString("en-US"); }
+
+    function compactJoin(parts){
+      return parts.map(v => String(v || '').trim()).filter(Boolean).join(' · ');
+    }
+
+    function renderSectionCard(title, cols, record){
+      const rows = cols.map(col => {
+        const italic = ["accepted_species","accepted_taxon","reported_plant_name"].includes(col);
+        const value = record[col] === null || record[col] === ""
+          ? '<span class="muted">Not reported</span>'
+          : (italic ? `<em>${escapeHtml(record[col])}</em>` : escapeHtml(record[col]));
+        return `<div class="kv-row"><div class="kv-label">${escapeHtml(labels[col])}</div><div class="kv-value">${value}</div></div>`;
+      }).join('');
+      return `<section class="detail-section section-card"><h3>${escapeHtml(title)}</h3><div class="detail-list">${rows}</div></section>`;
+    }
 
     function rowsFromExec(result){
       if(!result || !result.length) return [];
@@ -800,21 +833,26 @@
       const rows = queryPrepared("SELECT * FROM temdb WHERE record_id = ? LIMIT 1", [recordId]);
       if(!rows.length) return;
       const r = rows[0];
-      $("modal-title").innerHTML = `<em>${escapeHtml(r.accepted_species || "Record")}</em>`;
-      $("modal-subtitle").textContent = `${r.record_id} · ${r.use_type || ""}`;
+      $("modal-title").innerHTML = `<em>${escapeHtml(r.accepted_taxon || r.accepted_species || "Record")}</em>`;
+      $("modal-subtitle").textContent = compactJoin([r.local_name, r.family, r.genus]);
 
-      let html = `<div class="mapping-card"><div class="mapping-label">Indication mapping</div><div class="mapping-flow"><span class="mapping-term">${fmt(r.disease_reported)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.disease_standardized)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.icd11_level1)}</span></div></div>`;
+      const summary = [
+        r.use_type ? `<span class="summary-chip ${r.use_type === "Veterinary" ? "vet" : ""}">${escapeHtml(r.use_type)}</span>` : "",
+        r.used_part ? `<span class="summary-chip">${escapeHtml(r.used_part)}</span>` : "",
+        r.application_method ? `<span class="summary-chip">${escapeHtml(r.application_method)}</span>` : "",
+        r.study_year ? `<span class="summary-chip">${escapeHtml(r.study_year)}</span>` : "",
+        r.record_id ? `<span class="summary-chip">Record ID ${escapeHtml(r.record_id)}</span>` : ""
+      ].filter(Boolean).join("");
+
+      let html = '';
+      if(summary) html += `<div class="record-summary">${summary}</div>`;
+      html += `<div class="mapping-card"><div class="mapping-label">Indication mapping</div><div class="mapping-flow"><span class="mapping-term">${fmt(r.disease_reported)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.disease_standardized)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.icd11_level1)}</span></div></div>`;
+      html += `<div class="detail-sections-grid">`;
       for(const [title, cols] of detailGroups){
-        html += `<section class="detail-section"><h3>${escapeHtml(title)}</h3><div class="detail-grid">`;
-        for(const col of cols){
-          const italic = ["accepted_species","accepted_taxon","reported_plant_name"].includes(col);
-          const value = r[col] === null || r[col] === "" ? '<span class="muted">Not reported</span>' : (italic ? `<em>${escapeHtml(r[col])}</em>` : escapeHtml(r[col]));
-          html += `<div class="detail"><div class="detail-label">${escapeHtml(labels[col])}</div><div class="detail-value">${value}</div></div>`;
-        }
-        html += `</div></section>`;
+        html += renderSectionCard(title, cols, r);
       }
-
-      html += `<section class="detail-section"><h3>Source and provenance</h3><div class="ref-box"><p>${fmt(r.reference)}</p><div class="muted" style="margin-top:7px;font-size:.78rem">Source year: ${fmt(r.study_year)}</div>${sourceLink(r.doi_or_url)}</div></section>`;
+      html += `</div>`;
+      html += `<section class="source-card"><h3>Source and provenance</h3><div class="ref-box"><p>${fmt(r.reference)}</p><div class="ref-meta">Source year: ${fmt(r.study_year)}</div>${sourceLink(r.doi_or_url)}</div></section>`;
       $("modal-body").innerHTML = html;
       $("record-dialog").showModal();
     }
