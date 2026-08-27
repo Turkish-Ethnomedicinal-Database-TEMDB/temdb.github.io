@@ -559,7 +559,7 @@
     const labels = {
       record_id:"Record ID", use_type:"Use category", study_year:"Source year",
       family:"Family", genus:"Genus", accepted_species:"Accepted species",
-      accepted_taxon:"Accepted taxon (with authorship)", reported_plant_name:"Plant name in source",
+      accepted_taxon:"Accepted species with author", reported_plant_name:"Plant name in source",
       local_name:"Vernacular / local name", used_part:"Plant part used", preparation_method:"Preparation technique",
       administration_form:"Form of use", application_method:"Route / application",
       icd11_level1:"ICD-11 — Level 1", icd11_level2:"ICD-11 — Level 2", icd11_level3:"ICD-11 — Level 3",
@@ -569,7 +569,7 @@
     };
 
     const detailGroups = [
-      ["Taxonomic identity", ["family","genus","accepted_species","accepted_taxon","reported_plant_name","local_name"]],
+      ["Taxonomic identity", ["accepted_species","accepted_taxon","reported_plant_name","local_name"]],
       ["Use details", ["use_type","disease_reported","disease_standardized","used_part","preparation_method","administration_form","application_method"]],
       ["Biomedical classification", ["icd11_level1","icd11_level2","icd11_level3"]],
       ["Geographic context", ["region","province","district","village"]]
@@ -833,26 +833,17 @@
       const rows = queryPrepared("SELECT * FROM temdb WHERE record_id = ? LIMIT 1", [recordId]);
       if(!rows.length) return;
       const r = rows[0];
-      $("modal-title").innerHTML = `<em>${escapeHtml(r.accepted_taxon || r.accepted_species || "Record")}</em>`;
-      $("modal-subtitle").textContent = compactJoin([r.local_name, r.family, r.genus]);
-
-      const summary = [
-        r.use_type ? `<span class="summary-chip ${r.use_type === "Veterinary" ? "vet" : ""}">${escapeHtml(r.use_type)}</span>` : "",
-        r.used_part ? `<span class="summary-chip">${escapeHtml(r.used_part)}</span>` : "",
-        r.application_method ? `<span class="summary-chip">${escapeHtml(r.application_method)}</span>` : "",
-        r.study_year ? `<span class="summary-chip">${escapeHtml(r.study_year)}</span>` : "",
-        r.record_id ? `<span class="summary-chip">Record ID ${escapeHtml(r.record_id)}</span>` : ""
-      ].filter(Boolean).join("");
+      $("modal-title").innerHTML = `<em>${escapeHtml(r.accepted_species || "Record")}</em>`;
+      $("modal-subtitle").textContent = compactJoin([r.genus, r.family, r.study_year]);
 
       let html = '';
-      if(summary) html += `<div class="record-summary">${summary}</div>`;
       html += `<div class="mapping-card"><div class="mapping-label">Indication mapping</div><div class="mapping-flow"><span class="mapping-term">${fmt(r.disease_reported)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.disease_standardized)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.icd11_level1)}</span></div></div>`;
       html += `<div class="detail-sections-grid">`;
       for(const [title, cols] of detailGroups){
         html += renderSectionCard(title, cols, r);
       }
       html += `</div>`;
-      html += `<section class="source-card"><h3>Source and provenance</h3><div class="ref-box"><p>${fmt(r.reference)}</p><div class="ref-meta">Source year: ${fmt(r.study_year)}</div>${sourceLink(r.doi_or_url)}</div></section>`;
+      html += `<section class="source-card"><h3>Source and provenance</h3><div class="ref-box"><p>${fmt(r.reference)}</p><div class="ref-meta">Source year: ${fmt(r.study_year)}</div>${sourceLink(r.doi_or_url)}</div><div class="muted" style="margin-top:10px;font-size:.76rem">Record ID: ${escapeHtml(r.record_id || "")}</div></section>`;
       $("modal-body").innerHTML = html;
       $("record-dialog").showModal();
     }
