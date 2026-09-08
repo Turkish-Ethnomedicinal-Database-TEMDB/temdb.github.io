@@ -73,6 +73,15 @@
       border:1px solid rgba(255,255,255,.18); border-radius:50%;
       box-shadow:0 0 0 55px rgba(255,255,255,.04),0 0 0 110px rgba(255,255,255,.025);
     }
+    .hero-top{display:flex; justify-content:flex-end; position:relative; z-index:2; margin-bottom:14px}
+    .cite-badge{
+      display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:999px;
+      background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); color:#eef9f7;
+      text-decoration:none; font-size:.78rem; font-weight:700; letter-spacing:-.01em;
+      backdrop-filter:blur(6px); transition:.18s background,.18s border-color;
+    }
+    .cite-badge:hover{background:rgba(255,255,255,.2); border-color:rgba(255,255,255,.45)}
+    .cite-badge svg{width:14px; height:14px; flex:none}
     h1{font-size:clamp(2.05rem,4vw,4.1rem); line-height:1.02; margin:0 0 18px; letter-spacing:-.045em; max-width:880px}
     .lead{font-size:clamp(1rem,1.45vw,1.2rem); max-width:820px; color:#e6f2ef; margin:0}
     .hero-meta{display:flex; flex-wrap:wrap; gap:9px; margin-top:27px}
@@ -184,6 +193,12 @@
     .fair-item span{font-size:.74rem;color:var(--muted)}
     .citation-box{background:#f4f8f6;border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:12px}
     .citation-box code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76rem;white-space:normal;color:#344944}
+    .citation-heading{margin:0 0 12px;font-size:.83rem;color:#344944}
+    .doi-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .doi-item{background:white;border:1px solid var(--line);border-radius:11px;padding:12px 14px;min-width:0}
+    .doi-label{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:750;margin-bottom:6px}
+    .doi-link{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.79rem;font-weight:700;color:var(--brand-2);text-decoration:none;word-break:break-all}
+    .doi-link:hover{text-decoration:underline}
     .inline-link{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:.82rem;font-weight:740;text-decoration:none}
     .mapping-card{padding:15px 17px;border:1px solid #d8e6e1;background:#f7fbf9;border-radius:13px;margin-bottom:20px}
     .mapping-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--brand);font-weight:820;margin-bottom:8px}
@@ -204,42 +219,27 @@
       margin:20px auto; padding:14px 16px; background:#fff0f0; color:#7d2929; border:1px solid #efc5c5; border-radius:12px;
       max-width:var(--max)
     }
-
     dialog{
-      width:min(820px,calc(100% - 24px)); max-height:92dvh; border:1px solid #d7e2de; border-radius:22px; padding:0;
-      box-shadow:0 26px 80px rgba(8,40,35,.16); color:var(--ink); background:#fcfdfc; overflow:hidden
+      width:min(900px,calc(100% - 28px)); max-height:88vh; border:0;border-radius:20px;padding:0;
+      box-shadow:0 30px 90px rgba(0,0,0,.24); color:var(--ink)
     }
-    dialog::backdrop{background:rgba(10,28,25,.42);backdrop-filter:blur(4px)}
+    dialog::backdrop{background:rgba(10,28,25,.52);backdrop-filter:blur(3px)}
     .modal-head{
-      display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 20px 14px;border-bottom:1px solid #edf2f0;background:#fcfdfc;position:sticky;top:0;z-index:5
+      display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:22px 24px;border-bottom:1px solid var(--line);background:#f7faf9
     }
-    .modal-title-wrap{min-width:0}
-    .modal-head h2{margin:0;font-size:1.55rem;line-height:1.08;letter-spacing:-.035em}
-    .modal-head p{margin:6px 0 0;color:var(--muted);font-size:.9rem;line-height:1.35}
-    .close-btn{border:1px solid var(--line);background:white;border-radius:10px;width:36px;height:36px;font-size:1.1rem;color:#6a7673;flex:0 0 auto}
-    .close-btn:hover{background:var(--surface-2);color:var(--brand-dark)}
-    .modal-body{padding:12px 20px 18px;overflow:auto;max-height:calc(92dvh - 76px);background:#fcfdfc;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(18px, env(safe-area-inset-bottom))}
-    .mapping-card{padding:11px 13px;border:1px solid #cfe0da;background:#f7fbfa;border-radius:13px;margin-bottom:12px}
-    .mapping-label{font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--brand);font-weight:820;margin-bottom:7px}
-    .mapping-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.8rem;line-height:1.35}
-    .mapping-term{padding:5px 8px;border-radius:9px;background:white;border:1px solid #dfe9e5}
-    .mapping-arrow{color:#8ba099;font-weight:800}
-    .detail-sections-grid{display:block}
-    .section-card{background:white;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-    .detail-section{margin:0}
-    .detail-section h3{font-size:.68rem;text-transform:uppercase;letter-spacing:.075em;color:var(--brand);margin:0 0 8px}
-    .detail-list{display:block}
-    .kv-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;padding:7px 0;border-top:1px solid #edf2f0}
-    .kv-row:first-child{border-top:0;padding-top:0}
-    .kv-row:last-child{padding-bottom:0}
-    .kv-label{font-size:.67rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:760}
-    .kv-value{font-size:.86rem;line-height:1.38;word-break:break-word}
-    .source-card{margin-top:0;background:white;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-    .source-card h3{font-size:.68rem;text-transform:uppercase;letter-spacing:.075em;color:var(--brand);margin:0 0 8px}
-    .ref-box{background:#f8fbfa;border:1px solid #dfe9e5;border-radius:12px;padding:12px}
-    .ref-box p{font-size:.81rem;margin:0;color:#41544f;line-height:1.5}
-    .ref-meta{margin-top:7px;font-size:.74rem;color:var(--muted)}
-    .ref-box a{display:inline-block;margin-top:8px;font-weight:720;font-size:.78rem}
+    .modal-head h2{margin:0;font-size:1.25rem}
+    .modal-head p{margin:4px 0 0;color:var(--muted);font-size:.8rem}
+    .close-btn{border:1px solid var(--line);background:white;border-radius:10px;width:38px;height:38px;font-size:1.2rem}
+    .modal-body{padding:22px 24px;overflow:auto;max-height:calc(88vh - 90px)}
+    .detail-section{margin-bottom:22px}
+    .detail-section h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.075em;color:var(--brand);margin:0 0 10px}
+    .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .detail{background:white;padding:11px 13px;min-width:0}
+    .detail-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.045em;font-weight:750}
+    .detail-value{font-size:.86rem;margin-top:4px;word-break:break-word}
+    .ref-box{background:#f4f8f6;border:1px solid var(--line);border-radius:12px;padding:14px}
+    .ref-box p{font-size:.83rem;margin:0;color:#41544f}
+    .ref-box a{display:inline-block;margin-top:8px;font-weight:720;font-size:.8rem}
     @media (max-width:1050px){
       .hero-grid,.about-grid,.content-grid{grid-template-columns:1fr}
       .stats{grid-template-columns:repeat(2,1fr)}
@@ -257,7 +257,8 @@
       .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .results-toolbar{align-items:flex-start;flex-direction:column}
       .pagination{align-items:flex-start;flex-direction:column}
-      .kv-row{grid-template-columns:1fr;gap:3px}dialog{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}.modal-head{padding:14px 14px 12px}.modal-head h2{font-size:1.18rem}.modal-head p{font-size:.79rem}.modal-body{padding:10px 14px calc(24px + env(safe-area-inset-bottom));max-height:calc(100dvh - 64px)}.section-card,.source-card{padding:11px 12px}.mapping-card{padding:9px 10px}
+      .detail-grid{grid-template-columns:1fr}
+      .doi-row{grid-template-columns:1fr}
     }
     @media (max-width:430px){
       .stats{grid-template-columns:1fr 1fr}
@@ -299,6 +300,12 @@
       <div class="shell">
         <div class="hero-grid">
           <div class="hero-card">
+            <div class="hero-top">
+              <a class="cite-badge" href="https://doi.org/10.5281/zenodo.20002970" target="_blank" rel="noopener noreferrer" aria-label="Cite TEMDB — view dataset record on Zenodo" title="Cite TEMDB — view dataset record on Zenodo">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6.2c-3 0-5.4 2.4-5.4 5.5 0 2.6 1.8 4.5 4.1 4.5.4 0 .8-.05 1.1-.15-.5 1.6-1.8 2.9-3.5 3.4l.6 1.6c3-1 4.9-3.6 4.9-7.1 0-4.3-1.4-7.8-1.8-7.75zM18.7 6.2c-3 0-5.4 2.4-5.4 5.5 0 2.6 1.8 4.5 4.1 4.5.4 0 .8-.05 1.1-.15-.5 1.6-1.8 2.9-3.5 3.4l.6 1.6c3-1 4.9-3.6 4.9-7.1 0-4.3-1.4-7.8-1.8-7.75z"/></svg>
+                <span>Cite</span>
+              </a>
+            </div>
             <h1>Turkish Ethnomedicinal Database</h1>
             <p class="lead">A standardized, searchable resource of medicinal plant and ethnoveterinary use-reports from Türkiye, curated for comparative ethnobotanical research.</p>
             <div class="hero-meta">
@@ -504,8 +511,19 @@
         <article class="panel content-card">
           <h3>TEMDB v1.0</h3>
           <p>The v1.0 dataset and companion documentation are archived on Zenodo. The associated data paper is titled <em>Turkish Ethnomedicinal Database (TEMDB): A Standardized Dataset of Medicinal Plant Use-Reports in Türkiye</em>; journal citation details can be added here after publication.</p>
-          <div class="citation-box"><code>Turkish Ethnomedicinal Database (TEMDB), v1.0 · Zenodo DOI: 10.5281/zenodo.20002971 · CC BY 4.0</code></div>
-          <a class="inline-link" href="https://doi.org/10.5281/zenodo.20002971" target="_blank" rel="noopener noreferrer">View persistent dataset record ↗</a>
+          <div class="citation-box">
+            <p class="citation-heading"><strong>Turkish Ethnomedicinal Database (TEMDB)</strong> · CC BY 4.0</p>
+            <div class="doi-row">
+              <div class="doi-item">
+                <span class="doi-label">Version 1.0 (cite this release)</span>
+                <a class="doi-link" href="https://doi.org/10.5281/zenodo.20002971" target="_blank" rel="noopener noreferrer">doi.org/10.5281/zenodo.20002971 ↗</a>
+              </div>
+              <div class="doi-item">
+                <span class="doi-label">All versions (permanent, resolves to latest)</span>
+                <a class="doi-link" href="https://doi.org/10.5281/zenodo.20002970" target="_blank" rel="noopener noreferrer">doi.org/10.5281/zenodo.20002970 ↗</a>
+              </div>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -520,7 +538,7 @@
 
   <dialog id="record-dialog">
     <div class="modal-head">
-      <div class="modal-title-wrap">
+      <div>
         <h2 id="modal-title">Record details</h2>
         <p id="modal-subtitle"></p>
       </div>
@@ -556,7 +574,7 @@
     const labels = {
       record_id:"Record ID", use_type:"Use category", study_year:"Source year",
       family:"Family", genus:"Genus", accepted_species:"Accepted species",
-      accepted_taxon:"Accepted species with author", reported_plant_name:"Plant name in source",
+      accepted_taxon:"Accepted taxon (with authorship)", reported_plant_name:"Plant name in source",
       local_name:"Vernacular / local name", used_part:"Plant part used", preparation_method:"Preparation technique",
       administration_form:"Form of use", application_method:"Route / application",
       icd11_level1:"ICD-11 — Level 1", icd11_level2:"ICD-11 — Level 2", icd11_level3:"ICD-11 — Level 3",
@@ -566,7 +584,7 @@
     };
 
     const detailGroups = [
-      ["Taxonomic identity", ["accepted_species","accepted_taxon","reported_plant_name","local_name"]],
+      ["Taxonomic identity", ["family","genus","accepted_species","accepted_taxon","reported_plant_name","local_name"]],
       ["Use details", ["use_type","disease_reported","disease_standardized","used_part","preparation_method","administration_form","application_method"]],
       ["Biomedical classification", ["icd11_level1","icd11_level2","icd11_level3"]],
       ["Geographic context", ["region","province","district","village"]]
@@ -583,21 +601,6 @@
     }
 
     function formatNumber(n){ return Number(n || 0).toLocaleString("en-US"); }
-
-    function compactJoin(parts){
-      return parts.map(v => String(v || '').trim()).filter(Boolean).join(' · ');
-    }
-
-    function renderSectionCard(title, cols, record){
-      const rows = cols.map(col => {
-        const italic = ["accepted_species","accepted_taxon","reported_plant_name"].includes(col);
-        const value = record[col] === null || record[col] === ""
-          ? '<span class="muted">Not reported</span>'
-          : (italic ? `<em>${escapeHtml(record[col])}</em>` : escapeHtml(record[col]));
-        return `<div class="kv-row"><div class="kv-label">${escapeHtml(labels[col])}</div><div class="kv-value">${value}</div></div>`;
-      }).join('');
-      return `<section class="detail-section section-card"><h3>${escapeHtml(title)}</h3><div class="detail-list">${rows}</div></section>`;
-    }
 
     function rowsFromExec(result){
       if(!result || !result.length) return [];
@@ -831,16 +834,20 @@
       if(!rows.length) return;
       const r = rows[0];
       $("modal-title").innerHTML = `<em>${escapeHtml(r.accepted_species || "Record")}</em>`;
-      $("modal-subtitle").textContent = compactJoin([r.genus, r.family, r.study_year]);
+      $("modal-subtitle").textContent = `${r.record_id} · ${r.use_type || ""}`;
 
-      let html = '';
-      html += `<div class="mapping-card"><div class="mapping-label">Indication mapping</div><div class="mapping-flow"><span class="mapping-term">${fmt(r.disease_reported)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.disease_standardized)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.icd11_level1)}</span></div></div>`;
-      html += `<div class="detail-sections-grid">`;
+      let html = `<div class="mapping-card"><div class="mapping-label">Indication mapping</div><div class="mapping-flow"><span class="mapping-term">${fmt(r.disease_reported)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.disease_standardized)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.icd11_level1)}</span></div></div>`;
       for(const [title, cols] of detailGroups){
-        html += renderSectionCard(title, cols, r);
+        html += `<section class="detail-section"><h3>${escapeHtml(title)}</h3><div class="detail-grid">`;
+        for(const col of cols){
+          const italic = ["accepted_species","accepted_taxon","reported_plant_name"].includes(col);
+          const value = r[col] === null || r[col] === "" ? '<span class="muted">Not reported</span>' : (italic ? `<em>${escapeHtml(r[col])}</em>` : escapeHtml(r[col]));
+          html += `<div class="detail"><div class="detail-label">${escapeHtml(labels[col])}</div><div class="detail-value">${value}</div></div>`;
+        }
+        html += `</div></section>`;
       }
-      html += `</div>`;
-      html += `<section class="source-card"><h3>Source and provenance</h3><div class="ref-box"><p>${fmt(r.reference)}</p><div class="ref-meta">Source year: ${fmt(r.study_year)}</div>${sourceLink(r.doi_or_url)}</div><div class="muted" style="margin-top:10px;font-size:.76rem">Record ID: ${escapeHtml(r.record_id || "")}</div></section>`;
+
+      html += `<section class="detail-section"><h3>Source and provenance</h3><div class="ref-box"><p>${fmt(r.reference)}</p><div class="muted" style="margin-top:7px;font-size:.78rem">Source year: ${fmt(r.study_year)}</div>${sourceLink(r.doi_or_url)}</div></section>`;
       $("modal-body").innerHTML = html;
       $("record-dialog").showModal();
     }
