@@ -75,13 +75,13 @@
     }
     .hero-top{display:flex; justify-content:flex-end; position:relative; z-index:2; margin-bottom:14px}
     .cite-badge{
-      display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:999px;
+      display:inline-flex; align-items:center; gap:8px; padding:11px 19px; border-radius:999px;
       background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); color:#eef9f7;
-      text-decoration:none; font-size:.78rem; font-weight:700; letter-spacing:-.01em;
+      text-decoration:none; font-size:.92rem; font-weight:700; letter-spacing:-.01em;
       backdrop-filter:blur(6px); transition:.18s background,.18s border-color;
     }
     .cite-badge:hover{background:rgba(255,255,255,.2); border-color:rgba(255,255,255,.45)}
-    .cite-badge svg{width:14px; height:14px; flex:none}
+    .cite-badge svg{width:18px; height:18px; flex:none}
     h1{font-size:clamp(2.05rem,4vw,4.1rem); line-height:1.02; margin:0 0 18px; letter-spacing:-.045em; max-width:880px}
     .lead{font-size:clamp(1rem,1.45vw,1.2rem); max-width:820px; color:#e6f2ef; margin:0}
     .hero-meta{display:flex; flex-wrap:wrap; gap:9px; margin-top:27px}
@@ -194,6 +194,9 @@
     .citation-box{background:#f4f8f6;border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:12px}
     .citation-box code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76rem;white-space:normal;color:#344944}
     .citation-heading{margin:0 0 12px;font-size:.83rem;color:#344944}
+    .cite-as-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:750;margin-bottom:8px}
+    .cite-as-text{margin:0 0 16px;font-size:.9rem;line-height:1.6;color:#233732;padding:14px 16px;background:white;border:1px solid var(--line);border-radius:11px}
+    .cite-as-text a{font-weight:700}
     .doi-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .doi-item{background:white;border:1px solid var(--line);border-radius:11px;padding:12px 14px;min-width:0}
     .doi-label{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:750;margin-bottom:6px}
@@ -513,6 +516,8 @@
           <p>The v1.0 dataset and companion documentation are archived on Zenodo. The associated data paper is titled <em>Turkish Ethnomedicinal Database (TEMDB): A Standardized Dataset of Medicinal Plant Use-Reports in Türkiye</em>; journal citation details can be added here after publication.</p>
           <div class="citation-box">
             <p class="citation-heading"><strong>Turkish Ethnomedicinal Database (TEMDB)</strong> · CC BY 4.0</p>
+            <div class="cite-as-label">Suggested citation</div>
+            <p class="cite-as-text">Tuncay, H. O., Ekici, M., Kartal, F. B., &amp; Akalın, E. (2026). Turkish Ethnomedicinal Database (TEMDB) (Version 1.0) [Dataset]. Zenodo. <a href="https://doi.org/10.5281/zenodo.20002971" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.20002971</a></p>
             <div class="doi-row">
               <div class="doi-item">
                 <span class="doi-label">Version 1.0 (cite this release)</span>
