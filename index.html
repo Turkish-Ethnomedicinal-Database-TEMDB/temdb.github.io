@@ -314,7 +314,7 @@
             <div class="hero-meta">
               <span class="hero-chip">2018–2020</span>
               <span class="hero-chip">POWO · WFO · IPNI taxonomy</span>
-              <span class="hero-chip">ICD-11 mapped indications</span>
+              <span class="hero-chip">ICD-11-oriented indexing</span>
               <span class="hero-chip">FAIR-aligned</span>
             </div>
           </div>
@@ -327,7 +327,7 @@
 
         <div class="stats" aria-label="Database summary">
           <div class="stat"><div id="stat-records" class="stat-value">—</div><div class="stat-label">Use-reports</div></div>
-          <div class="stat"><div id="stat-species" class="stat-value">—</div><div class="stat-label">Accepted species</div></div>
+          <div class="stat"><div id="stat-species" class="stat-value">—</div><div class="stat-label">Species</div></div>
           <div class="stat"><div id="stat-families" class="stat-value">—</div><div class="stat-label">Families</div></div>
           <div class="stat"><div id="stat-studies" class="stat-value">—</div><div class="stat-label">Peer-reviewed studies</div></div>
         </div>
@@ -367,12 +367,12 @@
           </div>
 
           <div class="filter-grid">
-            <div class="field"><label for="use_type">Use category</label><select id="use_type" class="control filter-select"><option value="">All</option></select></div>
+            <div class="field"><label for="use_type">Use type</label><select id="use_type" class="control filter-select"><option value="">All</option></select></div>
             <div class="field"><label for="family">Family</label><select id="family" class="control filter-select"><option value="">All</option></select></div>
             <div class="field"><label for="genus">Genus</label><select id="genus" class="control filter-select"><option value="">All</option></select></div>
-            <div class="field"><label for="accepted_species">Accepted species</label><select id="accepted_species" class="control filter-select"><option value="">All</option></select></div>
-            <div class="field"><label for="disease_standardized">Standardized indication</label><select id="disease_standardized" class="control filter-select"><option value="">All</option></select></div>
-            <div class="field"><label for="icd11_level1">ICD-11 class</label><select id="icd11_level1" class="control filter-select"><option value="">All</option></select></div>
+            <div class="field"><label for="accepted_species_without_authors">Accepted species</label><select id="accepted_species_without_authors" class="control filter-select"><option value="">All</option></select></div>
+            <div class="field"><label for="standardized_indication">Standardized indication</label><select id="standardized_indication" class="control filter-select"><option value="">All</option></select></div>
+            <div class="field"><label for="icd11_level1">ICD-11 chapter / local category</label><select id="icd11_level1" class="control filter-select"><option value="">All</option></select></div>
             <div class="field"><label for="application_method">Application method</label><select id="application_method" class="control filter-select"><option value="">All</option></select></div>
           </div>
           <p class="search-note">Geographic and bibliographic fields are intentionally excluded from search and filters. Full provenance remains available in each record detail card.</p>
@@ -395,11 +395,11 @@
             <table aria-label="TEMDB records">
               <thead>
                 <tr>
-                  <th>Use category</th>
+                  <th>Use type</th>
                   <th>Accepted species</th>
                   <th>Reported use</th>
                   <th>Standardized indication</th>
-                  <th>ICD-11 class</th>
+                  <th>ICD-11 chapter / local category</th>
                 </tr>
               </thead>
               <tbody id="results-body"></tbody>
@@ -430,9 +430,9 @@
         <div class="content-grid">
           <article class="panel content-card">
             <h3>From dispersed literature to reusable data</h3>
-            <p>TEMDB consolidates medicinal plant and ethnoveterinary use-reports dispersed across peer-reviewed ethnobotanical studies conducted in Türkiye. Records are manually curated and harmonized so that plant identity, reported uses, preparation practices, and biomedical classification can be compared across independent studies. The current release includes <strong>697 distinct reported-use terms</strong> harmonized into <strong>226 standardized indications</strong>.</p>
-            <p>The database preserves the terminology reported in each source while adding standardized fields for analysis. TEMDB v1.0 contains <strong>4,384 use-reports</strong> representing <strong>826 accepted species</strong> from <strong>361 genera</strong> and <strong>98 families</strong>, compiled from <strong>37 peer-reviewed studies</strong> published between 2018 and 2020. It is designed as a living database that can be expanded through subsequent releases.</p>
-            <div class="scope-note"><strong>Scope note.</strong> TEMDB v1.0 represents the eligible peer-reviewed literature published between 2018 and 2020. It should not be interpreted as a comprehensive historical inventory of all medicinal plant knowledge in Türkiye.</div>
+            <p>TEMDB consolidates medicinal plant and ethnoveterinary use-reports dispersed across peer-reviewed ethnobotanical studies conducted in Türkiye. Records are manually curated and harmonized so that plant identity, reported uses, preparation practices, and biomedical classification can be compared across independent studies. The current release includes <strong>1,248 distinct reported-use terms</strong> harmonized into <strong>318 standardized indications</strong>.</p>
+            <p>The database preserves the terminology reported in each source while adding standardized fields for analysis. TEMDB v1.1 contains <strong>4,408 use-reports</strong> (4,248 medicinal and 160 ethnoveterinary) representing <strong>794 species</strong> and 32 genus-level identifications (922 accepted taxa including infraspecific ranks) from <strong>361 genera</strong> and <strong>98 families</strong>, compiled from <strong>37 peer-reviewed studies</strong> published between 2018 and 2020. A use-report is a plant–use association extracted from a source publication, not an informant-level citation. It is designed as a living database that can be expanded through subsequent releases.</p>
+            <div class="scope-note"><strong>Scope note.</strong> TEMDB v1.1 represents the eligible peer-reviewed literature published between 2018 and 2020. It should not be interpreted as a comprehensive historical inventory of all medicinal plant knowledge in Türkiye.</div>
           </article>
           <aside class="panel content-card">
             <h3>How to read an indication</h3>
@@ -447,7 +447,7 @@
                 <span class="mapping-term">ICD-11 classification</span>
               </div>
             </div>
-            <p><strong style="color:var(--brand-dark)">Reported use</strong> is the ailment, symptom, therapeutic purpose, or use expression reported in the source. <strong style="color:var(--brand-dark)">Standardized indication</strong> is TEMDB’s harmonized analytical label. ICD-11 fields provide the corresponding biomedical hierarchy where an appropriate mapping is available.</p>
+            <p><strong style="color:var(--brand-dark)">Reported use</strong> is the ailment, symptom, therapeutic purpose, or use expression reported in the source. <strong style="color:var(--brand-dark)">Standardized indication</strong> is TEMDB’s harmonized analytical label. The classification fields give ICD-11-oriented labels where a correspondence is recorded. Therapeutic effects and unresolved uses that do not name a disease or symptom (for example, “Diuretic” or “Tonic”) are held in the local category “Unclassified Symptoms and Effects,” and ethnoveterinary records are labeled “Animal diseases.”</p>
           </aside>
         </div>
       </div>
@@ -465,17 +465,17 @@
           <article class="panel standard-card">
             <div class="standard-kicker">Taxonomic references</div>
             <h3>POWO · WFO · IPNI</h3>
-            <p>Accepted names and synonymy are cross-checked against Plants of the World Online (POWO) and World Flora Online (WFO), while nomenclatural authorship and name records are verified with the International Plant Names Index (IPNI). Family assignments follow APG IV.</p>
+            <p>Accepted names and synonymy are resolved primarily with Plants of the World Online (POWO), with World Flora Online (WFO) as a secondary source; nomenclatural authorship is verified with the International Plant Names Index (IPNI). Family assignments follow APG IV for angiosperms. “Accepted species” is the binomial without authors, used to group infraspecific taxa; “Accepted taxon” is the full name at the resolved rank with authors.</p>
           </article>
           <article class="panel standard-card">
             <div class="standard-kicker">Medical terminology</div>
             <h3>ICD-11</h3>
-            <p>Reported uses are preserved as reported and additionally mapped to standardized indication groups and the International Classification of Diseases, 11th Revision (ICD-11), where applicable. The searchable ICD-11 class on this website corresponds to <strong>Level 1</strong> of the dataset.</p>
+            <p>Reported uses are preserved as reported and harmonized into standardized indications. Human-use records are indexed with labels from the International Classification of Diseases, 11th Revision (ICD-11 MMS, release 2026-01), where a correspondence is recorded. These labels are descriptive index terms, not clinical diagnoses, and are stored without codes. The searchable category on this website corresponds to <strong>Level 1</strong> of the dataset.</p>
           </article>
           <article class="panel standard-card">
             <div class="standard-kicker">Ethnobotanical descriptors</div>
             <h3>Adapted Cook framework</h3>
-            <p>Plant parts, preparation techniques, forms of use, and routes of application are harmonized using an adapted version of Cook’s Economic Botany Data Collection Standard, with additional granularity where the source permits.</p>
+            <p>Plant parts, preparation methods, administration forms, and application methods are harmonized using an adapted version of Cook’s Economic Botany Data Collection Standard, with additional granularity where the source permits.</p>
           </article>
         </div>
       </div>
@@ -486,15 +486,16 @@
         <div class="content-grid">
           <article class="panel content-card">
             <h3>Data provenance</h3>
-            <p>TEMDB v1.0 was compiled from 37 peer-reviewed ethnobotanical field studies published between 2018 and 2020. Eligible studies reported original field research conducted in Türkiye and contained sufficient information on plant identity, plant parts used, and therapeutic applications. Data were extracted manually before taxonomic, medical, and ethnobotanical standardization.</p>
-            <p>Graduate theses and other non-peer-reviewed sources were not included in v1.0. This source policy was adopted to maintain a traceable and consistently documented evidence base and to reduce the risk of duplicated records.</p>
+            <p>TEMDB v1.1 was compiled from 37 peer-reviewed ethnobotanical field studies published between 2018 and 2020. Eligible studies reported original field research conducted in Türkiye and provided a scientific identification and therapeutic-use information sufficient for extraction. Data were extracted manually and checked against the source publications before taxonomic, medical, and ethnobotanical standardization.</p>
+            <p>Graduate theses and dissertations were not included in v1.1. This was a pragmatic scope decision to keep a consistent source type and to avoid counting thesis-derived fieldwork twice; it is not a judgment of their scientific quality.</p>
+            <p>Each record also carries the consent or ethics statement reported in its source publication: “Participant consent stated,” “Ethics code or permission stated,” or “Not reported in source.” The last value must not be read as absence of consent. Conditions of reuse stated in a source publication continue to apply to the corresponding records.</p>
           </article>
           <article class="panel content-card">
             <h3>FAIR and open science</h3>
-            <p>TEMDB is structured to support the FAIR principles—Findable, Accessible, Interoperable, and Reusable—and is released through Zenodo under a Creative Commons Attribution 4.0 International (CC BY 4.0) license.</p>
+            <p>TEMDB is structured to support the FAIR principles—Findable, Accessible, Interoperable, and Reusable—and is archived on Zenodo under a Creative Commons Attribution 4.0 International (CC BY 4.0) license. Individual records are freely searchable here; the complete structured dataset is available on reasonable request through Zenodo.</p>
             <div class="fair-row">
               <div class="fair-item"><strong>Findable</strong><span>Persistent DOI and descriptive metadata</span></div>
-              <div class="fair-item"><strong>Accessible</strong><span>Open repository and CC BY 4.0 licensing</span></div>
+              <div class="fair-item"><strong>Accessible</strong><span>Open record-level access; full dataset on request</span></div>
               <div class="fair-item"><strong>Interoperable</strong><span>POWO/WFO/IPNI, ICD-11, structured descriptors</span></div>
               <div class="fair-item"><strong>Reusable</strong><span>Machine-readable records and documented curation</span></div>
             </div>
@@ -512,16 +513,16 @@
           </div>
         </div>
         <article class="panel content-card">
-          <h3>TEMDB v1.0</h3>
-          <p>The v1.0 dataset and companion documentation are archived on Zenodo. The associated data paper is titled <em>Turkish Ethnomedicinal Database (TEMDB): A Standardized Dataset of Medicinal Plant Use-Reports in Türkiye</em>; journal citation details can be added here after publication.</p>
+          <h3>TEMDB v1.1</h3>
+          <p>The v1.1 dataset and companion documentation are archived on Zenodo. The associated data paper is titled <em>Turkish Ethnomedicinal Database: A Standardized Dataset of Medicinal Plant Use-Reports in Türkiye</em>; journal citation details can be added here after publication.</p>
           <div class="citation-box">
             <p class="citation-heading"><strong>Turkish Ethnomedicinal Database (TEMDB)</strong> · CC BY 4.0</p>
             <div class="cite-as-label">Suggested citation</div>
-            <p class="cite-as-text">Tuncay, H. O., Ekici, M., Kartal, F. B., &amp; Akalın, E. (2026). Turkish Ethnomedicinal Database (TEMDB) (Version 1.0) [Dataset]. Zenodo. <a href="https://doi.org/10.5281/zenodo.20002971" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.20002971</a></p>
+            <p class="cite-as-text">Tuncay, H. O., Ekici, M., Kartal, F. B., &amp; Akalın, E. (2026). Turkish Ethnomedicinal Database (TEMDB) (Version 1.1) [Dataset]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24226385" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.24226385</a></p>
             <div class="doi-row">
               <div class="doi-item">
-                <span class="doi-label">Version 1.0 (cite this release)</span>
-                <a class="doi-link" href="https://doi.org/10.5281/zenodo.20002971" target="_blank" rel="noopener noreferrer">doi.org/10.5281/zenodo.20002971 ↗</a>
+                <span class="doi-label">Version 1.1 (cite this release)</span>
+                <a class="doi-link" href="https://doi.org/10.5281/zenodo.24226385" target="_blank" rel="noopener noreferrer">doi.org/10.5281/zenodo.24226385 ↗</a>
               </div>
               <div class="doi-item">
                 <span class="doi-label">All versions (permanent, resolves to latest)</span>
@@ -560,8 +561,8 @@
     let searchTimer;
 
     const filterColumns = [
-      "use_type","family","genus","accepted_species",
-      "disease_standardized","icd11_level1","application_method"
+      "use_type","family","genus","accepted_species_without_authors",
+      "standardized_indication","icd11_level1","application_method"
     ];
 
     // These columns can contain more than one controlled term in a single record.
@@ -577,20 +578,21 @@
     }
 
     const labels = {
-      record_id:"Record ID", use_type:"Use category", study_year:"Source year",
-      family:"Family", genus:"Genus", accepted_species:"Accepted species",
-      accepted_taxon:"Accepted taxon (with authorship)", reported_plant_name:"Plant name in source",
-      local_name:"Vernacular / local name", used_part:"Plant part used", preparation_method:"Preparation technique",
-      administration_form:"Form of use", application_method:"Route / application",
-      icd11_level1:"ICD-11 — Level 1", icd11_level2:"ICD-11 — Level 2", icd11_level3:"ICD-11 — Level 3",
-      disease_standardized:"Standardized indication", disease_reported:"Reported use",
+      record_id:"Record ID", use_type:"Use type", study_year:"Publication year",
+      family:"Family", genus:"Genus", accepted_species_without_authors:"Accepted species (without authors)",
+      accepted_taxon_with_authors:"Accepted taxon (with authors)", reported_plant_name:"Plant name in source",
+      local_name:"Vernacular / local name", used_part:"Plant part used", preparation_method:"Preparation method",
+      administration_form:"Administration form", application_method:"Application method",
+      icd11_level1:"Classification — Level 1", icd11_level2:"Classification — Level 2", icd11_level3:"Classification — Level 3",
+      standardized_indication:"Standardized indication", reported_use:"Reported use",
       region:"Geographic region", province:"Province", district:"District", village:"Village",
-      reference:"Source publication", doi_or_url:"Persistent link / DOI"
+      reference:"Source publication", doi_or_url:"Persistent link / DOI",
+      source_consent_statement:"Consent statement in source"
     };
 
     const detailGroups = [
-      ["Taxonomic identity", ["family","genus","accepted_species","accepted_taxon","reported_plant_name","local_name"]],
-      ["Use details", ["use_type","disease_reported","disease_standardized","used_part","preparation_method","administration_form","application_method"]],
+      ["Taxonomic identity", ["family","genus","accepted_species_without_authors","accepted_taxon_with_authors","reported_plant_name","local_name"]],
+      ["Use details", ["use_type","reported_use","standardized_indication","used_part","preparation_method","administration_form","application_method"]],
       ["Biomedical classification", ["icd11_level1","icd11_level2","icd11_level3"]],
       ["Geographic context", ["region","province","district","village"]]
     ];
@@ -711,9 +713,9 @@
       const q = $("search").value.trim().toLowerCase();
       if(q){
         const searchable = [
-          "family","genus","accepted_species","accepted_taxon","reported_plant_name",
+          "family","genus","accepted_species_without_authors","accepted_taxon_with_authors","reported_plant_name",
           "local_name","used_part","preparation_method","administration_form","application_method",
-          "disease_standardized","disease_reported","icd11_level1"
+          "standardized_indication","reported_use","icd11_level1"
         ];
         clauses.push("(" + searchable.map(c => `LOWER(COALESCE(CAST(${c} AS TEXT),'')) LIKE ?`).join(" OR ") + ")");
         searchable.forEach(()=>params.push(`%${q}%`));
@@ -738,9 +740,9 @@
 
     function getOrder(){
       switch($("sort").value){
-        case "reported": return " ORDER BY disease_reported COLLATE NOCASE, accepted_species COLLATE NOCASE, record_id";
-        case "disease": return " ORDER BY disease_standardized COLLATE NOCASE, accepted_species COLLATE NOCASE, record_id";
-        default: return " ORDER BY accepted_species COLLATE NOCASE, disease_standardized COLLATE NOCASE, record_id";
+        case "reported": return " ORDER BY reported_use COLLATE NOCASE, accepted_species_without_authors COLLATE NOCASE, record_id";
+        case "disease": return " ORDER BY standardized_indication COLLATE NOCASE, accepted_species_without_authors COLLATE NOCASE, record_id";
+        default: return " ORDER BY accepted_species_without_authors COLLATE NOCASE, standardized_indication COLLATE NOCASE, record_id";
       }
     }
 
@@ -793,7 +795,7 @@
       const offset = (currentPage-1)*pageSize;
 
       const data = queryPrepared(`
-        SELECT record_id,use_type,accepted_species,disease_reported,disease_standardized,
+        SELECT record_id,use_type,accepted_species_without_authors,reported_use,standardized_indication,
                icd11_level1
         FROM temdb
         ${whereSql}
@@ -822,9 +824,9 @@
         return `
         <tr>
           <td><span class="tag ${r.use_type === "Veterinary" ? "vet":""}">${escapeHtml(r.use_type || "")}</span></td>
-          <td class="species"><button class="species-link" data-record="${escapeHtml(r.record_id)}" type="button" aria-label="Open details for ${escapeHtml(r.accepted_species || "record")}"><em>${escapeHtml(r.accepted_species || "—")}</em></button></td>
-          <td>${fmt(r.disease_reported)}</td>
-          <td>${fmt(r.disease_standardized)}</td>
+          <td class="species"><button class="species-link" data-record="${escapeHtml(r.record_id)}" type="button" aria-label="Open details for ${escapeHtml(r.accepted_species_without_authors || "record")}"><em>${escapeHtml(r.accepted_species_without_authors || "—")}</em></button></td>
+          <td>${fmt(r.reported_use)}</td>
+          <td>${fmt(r.standardized_indication)}</td>
           <td>${fmt(r.icd11_level1)}</td>
         </tr>`;
       }).join("");
@@ -838,21 +840,21 @@
       const rows = queryPrepared("SELECT * FROM temdb WHERE record_id = ? LIMIT 1", [recordId]);
       if(!rows.length) return;
       const r = rows[0];
-      $("modal-title").innerHTML = `<em>${escapeHtml(r.accepted_species || "Record")}</em>`;
+      $("modal-title").innerHTML = `<em>${escapeHtml(r.accepted_species_without_authors || "Record")}</em>`;
       $("modal-subtitle").textContent = `${r.record_id} · ${r.use_type || ""}`;
 
-      let html = `<div class="mapping-card"><div class="mapping-label">Indication mapping</div><div class="mapping-flow"><span class="mapping-term">${fmt(r.disease_reported)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.disease_standardized)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.icd11_level1)}</span></div></div>`;
+      let html = `<div class="mapping-card"><div class="mapping-label">Indication mapping</div><div class="mapping-flow"><span class="mapping-term">${fmt(r.reported_use)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.standardized_indication)}</span><span class="mapping-arrow">→</span><span class="mapping-term">${fmt(r.icd11_level1)}</span></div></div>`;
       for(const [title, cols] of detailGroups){
         html += `<section class="detail-section"><h3>${escapeHtml(title)}</h3><div class="detail-grid">`;
         for(const col of cols){
-          const italic = ["accepted_species","accepted_taxon","reported_plant_name"].includes(col);
+          const italic = ["accepted_species_without_authors"].includes(col);
           const value = r[col] === null || r[col] === "" ? '<span class="muted">Not reported</span>' : (italic ? `<em>${escapeHtml(r[col])}</em>` : escapeHtml(r[col]));
           html += `<div class="detail"><div class="detail-label">${escapeHtml(labels[col])}</div><div class="detail-value">${value}</div></div>`;
         }
         html += `</div></section>`;
       }
 
-      html += `<section class="detail-section"><h3>Source and provenance</h3><div class="ref-box"><p>${fmt(r.reference)}</p><div class="muted" style="margin-top:7px;font-size:.78rem">Source year: ${fmt(r.study_year)}</div>${sourceLink(r.doi_or_url)}</div></section>`;
+      html += `<section class="detail-section"><h3>Source and provenance</h3><div class="ref-box"><p>${fmt(r.reference)}</p><div class="muted" style="margin-top:7px;font-size:.78rem">Publication year: ${fmt(r.study_year)}</div><div class="muted" style="margin-top:4px;font-size:.78rem">Consent statement in source: ${fmt(r.source_consent_statement)}</div>${sourceLink(r.doi_or_url)}</div></section>`;
       $("modal-body").innerHTML = html;
       $("record-dialog").showModal();
     }
