@@ -6,7 +6,7 @@ TEMDB is a curated and standardized resource of medicinal plant and ethnoveterin
 
 ## Current release
 
-**TEMDB v1.1 — 2018–2020**
+**TEMDB v1.2 — 2018–2020**
 
 - 4,408 use-reports (4,248 medicinal, 160 ethnoveterinary)
 - 794 species and 32 genus-level identifications (922 accepted taxa including infraspecific ranks)
@@ -14,8 +14,10 @@ TEMDB is a curated and standardized resource of medicinal plant and ethnoveterin
 - 98 families
 - 37 peer-reviewed source studies
 - 1,248 distinct reported-use terms
-- 318 standardized indications
+- 321 standardized indications
 - 25 fields per record
+
+TEMDB v1.2 incorporates 41 classification corrections. The 33 reports of gas-relieving effects are grouped under “Carminative” in the local category “Unclassified Symptoms and Effects”. Eight reports of enteritis or related inflammation are indexed under “Diseases of the digestive system” at chapter level because the sources did not specify a cause.
 
 ## Curation framework
 
@@ -61,9 +63,9 @@ Because browsers block some local file requests, opening `index.html` directly f
 
 ## Data availability and citation
 
-TEMDB v1.1 is archived on Zenodo under a **Creative Commons Attribution 4.0 International (CC BY 4.0)** license. Individual records are freely searchable through this website; the complete structured dataset is available on reasonable request through Zenodo.
+TEMDB v1.2 is archived on Zenodo under a **Creative Commons Attribution 4.0 International (CC BY 4.0)** license. Individual records are freely searchable through this website; the complete structured dataset is available on reasonable request through Zenodo.
 
-**Dataset DOI (v1.1):** 10.5281/zenodo.24226385
+**Dataset DOI (v1.2):** 10.5281/zenodo.25427955
 
 **All versions (resolves to the latest):** 10.5281/zenodo.20002970
 
@@ -73,6 +75,8 @@ Associated data paper:
 
 Please cite the TEMDB dataset and, where appropriate, the original source publication underlying an individual use-report.
 
+To request the full workbook through Zenodo, describe your research or thesis project, explain why you need the complete dataset, and state how you will cite the database and the associated article and respect the ethical conditions in the source studies. The corresponding author reviews each request and may ask for clarification. Requests primarily intended to duplicate the database or present its contents as original work are declined. This review concerns access to the full file and preserves the rights granted under CC BY 4.0.
+
 ## Scope and responsible use
 
-TEMDB v1.1 represents eligible peer-reviewed studies published between 2018 and 2020 and is not a comprehensive historical inventory of all ethnomedicinal knowledge in Türkiye. Database inclusion does not establish clinical efficacy, safety, or a recommendation for treatment.
+TEMDB v1.2 represents eligible peer-reviewed studies published between 2018 and 2020 and is not a comprehensive historical inventory of all ethnomedicinal knowledge in Türkiye. Database inclusion does not establish clinical efficacy, safety, or a recommendation for treatment.
